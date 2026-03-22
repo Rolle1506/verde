@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verde — Recetas Saludables</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f7f3ec;
+      --green-deep: #1a3d2b;
+      --green-mid: #2e6b47;
+      --green-light: #5a9e72;
+      --green-pale: #c8e6d0;
+      --accent: #e8a83a;
+      --text: #2a2a2a;
+      --text-soft: #6b6b6b;
+      --white: #ffffff;
+      --card-bg: #fffdf9;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--green-deep);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 64px;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--green-pale);
+      letter-spacing: 1px;
+    }
+    .logo span { color: var(--accent); font-style: italic; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      color: var(--green-pale);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 60%, var(--green-light) 100%);
+      padding: 5rem 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: 10%;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(232,168,58,0.1);
+    }
+    .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--green-deep);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      color: var(--white);
+      line-height: 1.1;
+      max-width: 600px;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em { color: var(--green-pale); font-style: italic; }
+    .hero p {
+      color: rgba(255,255,255,0.75);
+      font-size: 1rem;
+      max-width: 500px;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    /* ── SEARCH ── */
+    .search-bar {
+      display: flex;
+      gap: 0.5rem;
+      max-width: 480px;
+    }
+    .search-bar input {
+      flex: 1;
+      padding: 0.75rem 1.2rem;
+      border: none;
+      border-radius: 40px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      background: rgba(255,255,255,0.95);
+      color: var(--text);
+      outline: none;
+    }
+    .search-bar input::placeholder { color: #aaa; }
+    .search-bar button {
+      background: var(--accent);
+      color: var(--green-deep);
+      border: none;
+      border-radius: 40px;
+      padding: 0.75rem 1.6rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .search-bar button:hover { opacity: 0.9; transform: scale(1.02); }
+
+    /* ── FILTER CHIPS ── */
+    .filters {
+      max-width: 1100px;
+      margin: 2.5rem auto 0;
+      padding: 0 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    .filters-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-right: 0.4rem;
+    }
+    .chip {
+      padding: 6px 18px;
+      border-radius: 30px;
+      border: 1.5px solid var(--green-light);
+      background: transparent;
+      color: var(--green-mid);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .chip:hover, .chip.active {
+      background: var(--green-mid);
+      color: white;
+      border-color: var(--green-mid);
+    }
+
+    /* ── SECTION TITLE ── */
+    .section-header {
+      max-width: 1100px;
+      margin: 3rem auto 1.5rem;
+      padding: 0 3rem;
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--green-deep);
+    }
+    .section-header span {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ── GRID ── */
+    .grid {
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+      padding: 0 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.6rem;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(30,80,50,0.13);
+    }
+    .card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      font-size: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-body { padding: 1.3rem 1.4rem 1.4rem; flex: 1; display: flex; flex-direction: column; }
+    .card-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.7rem; }
+    .card-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: var(--green-pale);
+      color: var(--green-deep);
+    }
+    .card-tag.vegano { background: #d4edda; color: #155724; }
+    .card-tag.rapido { background: #fff3cd; color: #856404; }
+    .card-tag.proteina { background: #d1ecf1; color: #0c5460; }
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--green-deep);
+      line-height: 1.3;
+      margin-bottom: 0.45rem;
+    }
+    .card p {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      line-height: 1.6;
+      flex: 1;
+      margin-bottom: 1rem;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #eee;
+      padding-top: 0.9rem;
+      margin-top: auto;
+    }
+    .meta-item { display: flex; align-items: center; gap: 5px; font-size: 0.78rem; color: var(--text-soft); }
+    .meta-item svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .kcal { font-weight: 600; color: var(--green-mid); }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(20,40,28,0.65);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--card-bg);
+      border-radius: 22px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      animation: popIn 0.25s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94) translateY(10px); }
+      to   { opacity: 1; transform: scale(1)   translateY(0); }
+    }
+    .modal-header {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px; right: 16px;
+      background: rgba(255,255,255,0.85);
+      border: none;
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .modal-body { padding: 1.6rem 2rem 2rem; }
+    .modal-body h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--green-deep);
+      margin-bottom: 0.4rem;
+    }
+    .modal-desc { color: var(--text-soft); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.4rem; }
+    .modal-stats {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      background: var(--green-pale);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.4rem;
+    }
+    .stat { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 60px; }
+    .stat-val { font-size: 1.2rem; font-weight: 700; color: var(--green-deep); }
+    .stat-lbl { font-size: 0.7rem; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.5px; }
+    .modal-section { margin-bottom: 1.3rem; }
+    .modal-section h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--green-deep);
+      margin-bottom: 0.6rem;
+      border-bottom: 2px solid var(--green-pale);
+      padding-bottom: 4px;
+    }
+    .ingredients { display: flex; flex-direction: column; gap: 5px; }
+    .ingredient {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.87rem; color: var(--text);
+    }
+    .ingredient::before {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green-light);
+      flex-shrink: 0;
+    }
+    .steps { counter-reset: steps; display: flex; flex-direction: column; gap: 10px; }
+    .step {
+      display: flex; gap: 12px;
+      font-size: 0.87rem; color: var(--text); line-height: 1.55;
+    }
+    .step-num {
+      min-width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--green-mid);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--green-deep);
+      color: var(--green-pale);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+      opacity: 0.9;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav { padding: 0 1.2rem; }
+      .nav-links { display: none; }
+      .hero { padding: 3rem 1.5rem; }
+      .filters, .section-header, .grid { padding: 0 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">verde<span>.</span></div>
+  <div class="nav-links">
+    <a href="#">Inicio</a>
+    <a href="#">Recetas</a>
+    <a href="#">Categorías</a>
+    <a href="#">Favoritos</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">🌿 Cocina consciente</div>
+    <h1>Come bien,<br><em>vive mejor.</em></h1>
+    <p>Descubrí recetas saludables, deliciosas y fáciles de preparar. Sin complicaciones, con ingredientes reales.</p>
+    <div class="search-bar">
+      <input type="text" placeholder="Buscar receta o ingrediente..." id="searchInput" />
+      <button onclick="buscar()">Buscar</button>
+    </div>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="filters">
+  <span class="filters-label">Filtrar:</span>
+  <button class="chip active" onclick="filtrar(this, 'todos')">Todas</button>
+  <button class="chip" onclick="filtrar(this, 'vegano')">🌱 Vegano</button>
+  <button class="chip" onclick="filtrar(this, 'proteina')">💪 Alta proteína</button>
+  <button class="chip" onclick="filtrar(this, 'rapido')">⚡ Rápido</button>
+  <button class="chip" onclick="filtrar(this, 'desayuno')">☀️ Desayuno</button>
+  <button class="chip" onclick="filtrar(this, 'almuerzo')">🥗 Almuerzo</button>
+  <button class="chip" onclick="filtrar(this, 'cena')">🌙 Cena</button>
+</div>
+
+<!-- SECTION -->
+<div class="section-header">
+  <h2>Recetas destacadas</h2>
+  <span id="conteo">8 recetas</span>
+</div>
+
+<!-- GRID -->
+<div class="grid" id="grid"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="cerrarModal(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-header" id="modalEmoji">
+      <button class="modal-close" onclick="cerrarModal(null, true)">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="card-tags" id="modalTags"></div>
+      <h2 id="modalTitle"></h2>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-stats" id="modalStats"></div>
+      <div class="modal-section">
+        <h4>🛒 Ingredientes</h4>
+        <div class="ingredients" id="modalIngredients"></div>
+      </div>
+      <div class="modal-section">
+        <h4>👨‍🍳 Preparación</h4>
+        <div class="steps" id="modalSteps"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2025 Verde · Recetas saludables · Hecho con 💚
+</footer>
+
+<script>
+const recetas = [
+  {
+    emoji: "🥑", bg: "#d4f0d0",
+    nombre: "Bowl de quinoa y aguacate",
+    desc: "Un bowl nutritivo lleno de proteínas, grasas saludables y colores vibrantes.",
+    tags: ["vegano", "almuerzo", "proteina"],
+    tiempo: "20 min", calorias: "380 kcal", porciones: 2,
+    stats: { Proteína: "14g", Carbos: "38g", Grasas: "18g", Fibra: "8g" },
+    ingredientes: ["1 taza de quinoa cocida", "1 aguacate maduro", "1/2 pepino en cubos", "Tomates cherry al gusto", "Jugo de 1 limón", "Aceite de oliva, sal y pimienta"],
+    pasos: ["Cocinar la quinoa según las instrucciones del paquete y dejar enfriar.", "Cortar el aguacate en rodajas y el pepino en cubos pequeños.", "Armar el bowl con la quinoa como base y disponer los vegetales encima.", "Rociar con jugo de limón, aceite de oliva, sal y pimienta al gusto."]
+  },
+  {
+    emoji: "🐟", bg: "#cde8f5",
+    nombre: "Salmón al horno con limón",
+    desc: "Salmón tierno y jugoso con hierbas frescas, listo en menos de 30 minutos.",
+    tags: ["proteina", "cena"],
+    tiempo: "25 min", calorias: "420 kcal", porciones: 2,
+    stats: { Proteína: "36g", Carbos: "4g", Grasas: "24g", Fibra: "1g" },
+    ingredientes: ["2 filetes de salmón", "2 dientes de ajo picados", "Jugo de 1 limón", "2 cdas de aceite de oliva", "Romero y tomillo frescos", "Sal y pimienta"],
+    pasos: ["Precalentar el horno a 200°C.", "Mezclar el ajo, jugo de limón y aceite de oliva.", "Marinar el salmón con la mezcla durante 10 minutos.", "Hornear 15–18 minutos hasta que esté tierno. Servir con ensalada verde."]
+  },
+  {
+    emoji: "🥞", bg: "#fff4d6",
+    nombre: "Pancakes de avena y banana",
+    desc: "Desayuno energético sin harinas refinadas, naturalmente dulce y muy esponjoso.",
+    tags: ["desayuno", "rapido", "vegano"],
+    tiempo: "15 min", calorias: "280 kcal", porciones: 2,
+    stats: { Proteína: "8g", Carbos: "48g", Grasas: "6g", Fibra: "5g" },
+    ingredientes: ["1 banana madura", "1 taza de avena", "2 huevos (o 2 cdas de chía + agua)", "1/2 cdta de canela", "1 cdta de polvo para hornear", "Aceite de coco para cocinar"],
+    pasos: ["Procesar la avena hasta obtener harina fina.", "Mezclar con la banana aplastada, huevos, canela y polvo para hornear.", "Calentar una sartén con aceite de coco a fuego medio.", "Volcar porciones pequeñas y cocinar 2–3 minutos por lado hasta dorar."]
+  },
+  {
+    emoji: "🍲", bg: "#fde8d0",
+    nombre: "Sopa de lentejas especiada",
+    desc: "Reconfortante y llena de proteína vegetal. Perfecta para días fríos.",
+    tags: ["vegano", "almuerzo", "cena"],
+    tiempo: "35 min", calorias: "310 kcal", porciones: 4,
+    stats: { Proteína: "18g", Carbos: "42g", Grasas: "5g", Fibra: "12g" },
+    ingredientes: ["1 taza de lentejas rojas", "1 zanahoria", "1 cebolla", "2 dientes de ajo", "1 cda de cúrcuma", "Comino, pimentón, sal"],
+    pasos: ["Saltear la cebolla y el ajo en aceite de oliva hasta transparentar.", "Agregar la zanahoria en cubos, las especias y rehogar 2 minutos.", "Sumar las lentejas y 4 tazas de agua o caldo.", "Cocinar a fuego medio 25 minutos. Processar parcialmente para una textura cremosa."]
+  },
+  {
+    emoji: "🥗", bg: "#dff2e1",
+    nombre: "Ensalada de garbanzos tostados",
+    desc: "Crujiente, proteica y lista en minutos. Garbanzos tostados como estrella.",
+    tags: ["vegano", "almuerzo", "rapido"],
+    tiempo: "10 min", calorias: "340 kcal", porciones: 2,
+    stats: { Proteína: "15g", Carbos: "40g", Grasas: "12g", Fibra: "10g" },
+    ingredientes: ["1 lata de garbanzos", "Mix de hojas verdes", "Tomates cherry", "Pepino", "Jugo de limón", "Aceite de oliva, sal, pimentón ahumado"],
+    pasos: ["Escurrir y secar los garbanzos con papel. Condimentar con pimentón y sal.", "Tostar en sartén con aceite 8 minutos hasta que estén crujientes.", "Armar la ensalada con las hojas, vegetales y garbanzos crujientes encima.", "Aliñar con limón y aceite de oliva."]
+  },
+  {
+    emoji: "🍓", bg: "#fce4ec",
+    nombre: "Smoothie bowl de frutos rojos",
+    desc: "Desayuno rápido y antioxidante, tan lindo como nutritivo.",
+    tags: ["desayuno", "vegano", "rapido"],
+    tiempo: "5 min", calorias: "240 kcal", porciones: 1,
+    stats: { Proteína: "6g", Carbos: "44g", Grasas: "4g", Fibra: "7g" },
+    ingredientes: ["1 taza de frutos rojos congelados", "1 banana congelada", "1/4 taza de leche vegetal", "Toppings: granola, semillas, fruta fresca"],
+    pasos: ["Procesar los frutos rojos y la banana con la leche vegetal hasta obtener una crema espesa.", "Verter en un bowl.", "Decorar con granola, semillas de chía, frutillas y kiwi."]
+  },
+  {
+    emoji: "🍗", bg: "#e8f0d8",
+    nombre: "Pollo al limón con vegetales",
+    desc: "Cena completa en una sola bandeja. Jugoso, sabroso y muy saludable.",
+    tags: ["proteina", "cena"],
+    tiempo: "40 min", calorias: "450 kcal", porciones: 3,
+    stats: { Proteína: "42g", Carbos: "20g", Grasas: "18g", Fibra: "5g" },
+    ingredientes: ["3 muslos de pollo sin piel", "Brócoli y zucchini en trozos", "2 dientes de ajo", "Jugo y ralladura de 1 limón", "Aceite de oliva", "Pimentón, orégano, sal"],
+    pasos: ["Precalentar el horno a 200°C.", "Marinar el pollo con limón, ajo, especias y aceite.", "Disponer en bandeja con los vegetales alrededor.", "Hornear 35–40 minutos dando vuelta el pollo a la mitad de la cocción."]
+  },
+  {
+    emoji: "🧁", bg: "#f3e5f5",
+    nombre: "Muffins de calabaza y canela",
+    desc: "Snack saludable sin azúcar refinada. Esponjosos y llenos de sabor otoñal.",
+    tags: ["desayuno", "vegano", "rapido"],
+    tiempo: "30 min", calorias: "190 kcal", porciones: 8,
+    stats: { Proteína: "4g", Carbos: "28g", Grasas: "7g", Fibra: "3g" },
+    ingredientes: ["1 taza de puré de calabaza", "1 taza de harina de avena", "2 huevos o sustituto vegano", "3 cdas de miel o maple", "1 cdta de canela", "1 cdta de polvo para hornear"],
+    pasos: ["Precalentar el horno a 180°C.", "Mezclar el puré de calabaza con huevos y miel.", "Incorporar la harina de avena, canela y polvo para hornear.", "Distribuir en moldes de muffin y hornear 20–25 minutos."]
+  }
+];
+
+let filtroActivo = "todos";
+let textoFiltro = "";
+
+function renderCards(data) {
+  const grid = document.getElementById("grid");
+  document.getElementById("conteo").textContent = `${data.length} receta${data.length !== 1 ? 's' : ''}`;
+  if (data.length === 0) {
+    grid.innerHTML = '<p style="color:var(--text-soft);font-size:1rem;grid-column:1/-1;text-align:center;padding:3rem 0;">No se encontraron recetas. Probá otro filtro 🌿</p>';
+    return;
+  }
+  grid.innerHTML = data.map((r, i) => `
+    <div class="card" onclick="abrirModal(${i})" style="animation: fadeUp 0.4s ease ${i*0.06}s both;">
+      <div class="card-img" style="background:${r.bg};">${r.emoji}</div>
+      <div class="card-body">
+        <div class="card-tags">${r.tags.map(t => `<span class="card-tag ${t}">${t}</span>`).join('')}</div>
+        <h3>${r.nombre}</h3>
+        <p>${r.desc}</p>
+        <div class="card-meta">
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            ${r.tiempo}
+          </span>
+          <span class="meta-item kcal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4v8l4 2"/></svg>
+            ${r.calorias}
+          </span>
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            ${r.porciones} porciones
+          </span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function aplicarFiltros() {
+  let data = [...recetas];
+  if (filtroActivo !== "todos") data = data.filter(r => r.tags.includes(filtroActivo));
+  if (textoFiltro) {
+    const q = textoFiltro.toLowerCase();
+    data = data.filter(r => r.nombre.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q) || r.ingredientes.join(' ').toLowerCase().includes(q));
+  }
+  renderCards(data);
+}
+
+function filtrar(btn, tipo) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  filtroActivo = tipo;
+  aplicarFiltros();
+}
+
+function buscar() {
+  textoFiltro = document.getElementById('searchInput').value;
+  aplicarFiltros();
+}
+
+document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') buscar(); });
+
+let recetasActuales = [...recetas];
+
+function abrirModal(i) {
+  // Find the actual recipe by matching visible cards
+  const cards = document.querySelectorAll('.card');
+  // We need to track which recipe each card belongs to
+  // Simplest: re-filter and use index
+  let data = [...recetas];
+  if (filtroActivo !== "todos") data = data.filter(r => r.tags.includes(filtroActivo));
+  if (textoFiltro) {
+    const q = textoFiltro.toLowerCase();
+    data = data.filter(r => r.nombre.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q) || r.ingredientes.join(' ').toLowerCase().includes(q));
+  }
+  const r = data[i];
+  document.getElementById('modalEmoji').style.background = r.bg;
+  document.getElementById('modalEmoji').innerHTML = `<button class="modal-close" onclick="cerrarModal(null,true)">✕</button><span style="font-size:5rem">${r.emoji}</span>`;
+  document.getElementById('modalTags').innerHTML = r.tags.map(t => `<span class="card-tag ${t}">${t}</span>`).join('');
+  document.getElementById('modalTitle').textContent = r.nombre;
+  document.getElementById('modalDesc').textContent = r.desc;
+  document.getElementById('modalStats').innerHTML = Object.entries(r.stats).map(([k,v]) => `<div class="stat"><span class="stat-val">${v}</span><span class="stat-lbl">${k}</span></div>`).join('') + `<div class="stat"><span class="stat-val">${r.tiempo}</span><span class="stat-lbl">Tiempo</span></div>`;
+  document.getElementById('modalIngredients').innerHTML = r.ingredientes.map(ing => `<div class="ingredient">${ing}</div>`).join('');
+  document.getElementById('modalSteps').innerHTML = r.pasos.map((p, idx) => `<div class="step"><span class="step-num">${idx+1}</span><span>${p}</span></div>`).join('');
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function cerrarModal(e, force) {
+  if (force || (e && e.target === document.getElementById('modal'))) {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+// Animations
+const style = document.createElement('style');
+style.textContent = `@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }`;
+document.head.appendChild(style);
+
+// Init
+renderCards(recetas);
+</script>
+</body>
+</html>
